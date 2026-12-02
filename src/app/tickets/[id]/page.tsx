@@ -17,7 +17,6 @@ export default async function SpecificTicket({params}: {params: Promise<{id: str
   if (ticket_id < 0) notFound()
 
 
-
   try {
     ticket = await db.query.tickets.findFirst({
       with: {

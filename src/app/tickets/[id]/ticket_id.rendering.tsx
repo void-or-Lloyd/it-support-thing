@@ -1,42 +1,40 @@
 "use client"
 
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Field, FieldContent, FieldLabel, FieldGroup, FieldDescription } from "@/components/ui/field"
-import { Label } from "@/components/ui/label"
-import { Separator } from "@/components/ui/separator"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { notFound } from "next/navigation"
+import { useRouter } from "next/navigation"
+
+// type Ticket = {
+//   id: number,
+//   title: string,
+//   description: string, 
+//   status: string,
+//   userId: number,
+//   categoryId: number, 
+//   createdAt: Date,
+//   users: {
+//     id: number,
+//     name: string,
+//     email: string
+//   },
+//   categories: {
+//     id: number,
+//     name: string
+//   },
+//   error: boolean  
+// }
 
 
 export default function TicketIdRendering({data}: any) {
-  let modSecond
-  let modMinute
-  let modHour
-
-
+  const router = useRouter()
   // console.log(data.createdAt.toLocaleDateString())
-  
   if (data.error) notFound()
 
-
-
-
-
-    
-    
-  function timeAdjust(timeToBeAdjusted: number) {
-    if (timeToBeAdjusted < 10) return "0" + timeToBeAdjusted
-    else return timeToBeAdjusted
-  }
-
-  
-
-
-  const date = timeAdjust(data.createdAt.getDate()) + "/" + timeAdjust(data.createdAt.getMonth())  + "/" + data.createdAt.getFullYear()
-  const time = "@" + timeAdjust(data.createdAt.getHours()) + "-" + timeAdjust(data.createdAt.getMinutes()) + "-" + timeAdjust(data.createdAt.getSeconds())
-    
     
   return (
     <>
+      <Button onClick={() => router.push("/tickets")} className="w-full text-lg" variant="default">{"<- Back to ticket list"}</Button>
       <Card className="flex flex-row w-full pt-0">
         
         <div className="flex flex-col gap-4 w-full pt-4 pb-4">
@@ -55,18 +53,17 @@ export default function TicketIdRendering({data}: any) {
       
         <CardFooter className="flex flex-col gap-3 rounded-none rounded-l-sm rounded-r-xl">
           <CardDescription className="text-lg text-center">Issue posted by: </CardDescription>
+
           <div>
             <p className="text-2xl text-center">{data.user.name}</p>
             <p className="text-xl text-center text-muted-foreground">{data.user.email}</p>
           </div>
  
           <div>        
-            <p className="text-lg text-center text-muted-foreground">{data.createdAt.getDate()+ "/" + (data.createdAt.getMonth() + 1) + "/" + data.createdAt.getFullYear()}</p>   
-            <p className="text-lg text-center text-muted-foreground">{time}</p> 
+            <p className="text-lg text-center text-muted-foreground">{data.createdAt.toLocaleDateString("en-GB")}</p>   
+            <p className="text-lg text-center text-muted-foreground">{data.createdAt.toLocaleTimeString("en-GB")}</p> 
           </div>
 
-
-          
         </CardFooter>
 
       </Card>
