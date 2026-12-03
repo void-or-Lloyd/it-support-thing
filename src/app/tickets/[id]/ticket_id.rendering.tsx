@@ -13,9 +13,9 @@ import { useEffect, useState } from "react"
 
 export default function TicketIdRendering({data}: any) {
   const [status, setStatus] = useState(data.status)
-  const [refresh, setRefresh] = useState(0)
   const router = useRouter()
 
+  if (data.error) notFound()
 
   useEffect(() => {
     // console.log(status)
@@ -26,22 +26,13 @@ export default function TicketIdRendering({data}: any) {
       })
 
       const adata = await res.json()
-
       if (adata.error) return alert("Uhm... Something went wrong. Try again?")
       
-      console.log(adata)
       router.refresh()
     }
 
     fetcher()
   }, [status])
-
-
-  if (data.error) notFound()
-
-  // function test(testValue: string) {
-  //   console.log(testValue)
-  // }
 
 
   return (
