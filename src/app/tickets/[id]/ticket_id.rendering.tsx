@@ -2,48 +2,119 @@
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Field, FieldContent, FieldDescription, FieldLabel, FieldTitle } from "@/components/ui/field"
 import { notFound } from "next/navigation"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Separator } from "@/components/ui/separator"
 import { useRouter } from "next/navigation"
-
-// type Ticket = {
-//   id: number,
-//   title: string,
-//   description: string, 
-//   status: string,
-//   userId: number,
-//   categoryId: number, 
-//   createdAt: Date,
-//   users: {
-//     id: number,
-//     name: string,
-//     email: string
-//   },
-//   categories: {
-//     id: number,
-//     name: string
-//   },
-//   error: boolean  
-// }
+import { useEffect, useState } from "react"
 
 
 export default function TicketIdRendering({data}: any) {
+  const [status, setStatus] = useState(data.status)
+  const [refresh, setRefresh] = useState(0)
   const router = useRouter()
-  // console.log(data.createdAt.toLocaleDateString())
+
+
+  useEffect(() => {
+    // console.log(status)
+    const fetcher = async () => {
+      const res = await fetch("../api/tickets/" + data.id, {
+        method: "POST",
+        body: JSON.stringify({status: status})
+      })
+
+      const adata = await res.json()
+
+      if (adata.error) return alert("Uhm... Something went wrong. Try again?")
+      
+      console.log(adata)
+      router.refresh()
+    }
+
+    fetcher()
+  }, [status])
+
+
   if (data.error) notFound()
 
-    
+  // function test(testValue: string) {
+  //   console.log(testValue)
+  // }
+
+
   return (
     <>
       <Button onClick={() => router.push("/tickets")} className="w-full text-lg" variant="default">{"<- Back to ticket list"}</Button>
       <Card className="flex flex-row w-full pt-0">
         
-        <div className="flex flex-col gap-4 w-full pt-4 pb-4">
+        <div className="flex flex-col gap-4 w-full p-0 pt-4 pb-4">
 
           <CardHeader>
             <CardTitle className="text-2xl">{data.title}</CardTitle>
-            <CardDescription className="text-lg">{"Status: " + data.status}</CardDescription>
+
+            <div className="flex flex-row justify-between">
+              <CardDescription className="text-lg">{"Status: " + data.status}</CardDescription>
+              <>
+                <Popover>
+                  <PopoverTrigger render={<Button className="text-muted-foreground" variant="ghost">Edit</Button>}></PopoverTrigger>
+                  
+                  <PopoverContent>
+                    <RadioGroup value={status} onChange={(e) => setStatus(e.target.value)} >
+
+                      <FieldLabel  className="hover:cursor-pointer" htmlFor="issue_open">
+                        <Field orientation="horizontal">
+                          
+                          <FieldContent>
+                            <FieldTitle>Open</FieldTitle>
+                            <FieldDescription>Issue waiting to be worked on.</FieldDescription>
+                          </FieldContent>                          
+
+                          <RadioGroupItem value="open" id="issue_open" />
+
+                        </Field>
+                      </FieldLabel>
+
+
+                      <FieldLabel className="hover:cursor-pointer" htmlFor="issue_in-progress">
+                        <Field orientation="horizontal">
+
+                          <FieldContent>
+                            <FieldTitle>In-Progress</FieldTitle>
+                            <FieldDescription>Issue is being worked on.</FieldDescription>
+                          </FieldContent>
+
+                          <RadioGroupItem value="in-progress" id="issue_in-progress" />
+
+                        </Field>
+                      </FieldLabel>
+
+
+                      <FieldLabel className="hover:cursor-pointer" htmlFor="issue_resolved">
+                        <Field orientation="horizontal">
+
+                          <FieldContent>
+                            <FieldTitle>Resolved</FieldTitle>
+                            <FieldDescription>Issue has been fixed/resolved.</FieldDescription>
+                          </FieldContent>
+
+                          <RadioGroupItem value="resolved" id="issue_resolved" />
+
+                        </Field>
+                      </FieldLabel>
+
+                    </RadioGroup>
+                  </PopoverContent>
+                
+                </Popover>
+              </>
+            </div>
+
             <CardDescription className="text-lg">{"Category: " + data.categories.name}</CardDescription>
           </CardHeader>
+
+          <Separator />
 
           <CardContent className="flex flex-row w-full">
             <p className="text-xl">{data.description}</p>
