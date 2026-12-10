@@ -1,10 +1,10 @@
-import { NextResponse } from "next/server"
+import { NextRequest, NextResponse } from "next/server"
 import { db } from "../../../../../db"
 import { eq } from "drizzle-orm"
 import { tickets } from "../../../../../db/schema"
 
 
-export async function POST(req: Request, {params}: RouteContext<"/api/tickets/[id]">) {
+export async function POST(req: NextRequest, {params}: RouteContext<"/api/tickets/[id]">) {
     let data = await req.json()
 
     const param_id = await params 
@@ -22,9 +22,4 @@ export async function POST(req: Request, {params}: RouteContext<"/api/tickets/[i
         console.log(error)
         return NextResponse.json({msg: error, error: true})
     }
-
-
-    if (data.status == "open") return NextResponse.json({msg: "Issue is unresolved"})
-    if (data.status == "in-progress") return NextResponse.json({msg: "Issue is being worked on"})
-    if (data.status == "resolved") return NextResponse.json({msg: "Issue is resolved"})
 }

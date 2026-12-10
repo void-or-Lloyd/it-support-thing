@@ -52,7 +52,7 @@ export default function TicketIdRendering({data}: any) {
                   <PopoverTrigger render={<Button className="text-muted-foreground" variant="ghost">Edit</Button>}></PopoverTrigger>
                   
                   <PopoverContent>
-                    <RadioGroup value={status} onChange={(e) => setStatus(e.target.value)} >
+                    <RadioGroup value={status} onChange={(e: any) => setStatus(e.target.value)} >
 
                       <FieldLabel  className="hover:cursor-pointer" htmlFor="issue_open">
                         <Field orientation="horizontal">

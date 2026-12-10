@@ -1,9 +1,9 @@
 import { comments } from "../../../../../../db/schema"
 import { db } from "../../../../../../db"
-import { NextResponse } from "next/server"
+import { NextRequest, NextResponse } from "next/server"
 
 
-export async function POST(req: Request, {params}: RouteContext <"/api/tickets/[id]/comments">) {
+export async function POST(req: NextRequest, {params}: RouteContext <"/api/tickets/[id]/comments">) {
     let data = await req.json()
     if (!data) return NextResponse.json({msg: "How... How did you send no data? Please teach me your ways."})
     if (data.comment === "") return NextResponse.json({msg: "How... How did you send no data? Please, teach me your ways."})
