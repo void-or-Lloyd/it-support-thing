@@ -4,17 +4,18 @@ import { asc } from 'drizzle-orm'
 import TicketsRendering from './tickets.rendering'
 
 
-export default async function Tickets() {
-    const allUsers = await db.select().from(users)
-    const allCategories = await db.select().from(categories)
 
-    const adata = await db.query.tickets.findMany({
-      orderBy: asc(tickets.createdAt),
-      with: {
-        user: true,
-        categories: true
-      }
-    })
+export default async function Tickets() {
+  const allUsers = await db.select().from(users)
+  const allCategories = await db.select().from(categories)
+
+  const adata = await db.query.tickets.findMany({
+    orderBy: asc(tickets.createdAt),
+    with: {
+      user: true,
+      categories: true
+    }
+  })
 
 
   return (

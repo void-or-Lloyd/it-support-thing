@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { db } from "../../../../../db"
 import { eq } from "drizzle-orm"
 import { tickets } from "../../../../../db/schema"
+import { revalidatePath } from "next/cache"
 
 
 export async function POST(req: NextRequest, {params}: RouteContext<"/api/tickets/[id]">) {
@@ -15,7 +16,7 @@ export async function POST(req: NextRequest, {params}: RouteContext<"/api/ticket
 
     try {
         await db.update(tickets).set({status: data.status}).where(eq(tickets.id, id))
-        // console.log(id)
+        revalidatePath("/tickets")
         return NextResponse.json({msg: data.status, error: false})
     }
     catch (error) {

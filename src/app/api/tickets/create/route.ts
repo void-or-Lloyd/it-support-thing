@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache"
 import { db } from "../../../../../db"
 import { tickets } from "../../../../../db/schema"
 import { NextRequest, NextResponse } from "next/server"
@@ -29,6 +30,7 @@ export async function POST(req: NextRequest) {
             userId: Number(data.user),
             categoryId: Number(data.category)
         })
+        revalidatePath("/tickets")
         return NextResponse.json({msg: "Ticket created", success: true})
     }
     catch (errors) {

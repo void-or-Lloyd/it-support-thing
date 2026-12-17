@@ -1,6 +1,7 @@
 import { comments } from "../../../../../../db/schema"
 import { db } from "../../../../../../db"
 import { NextRequest, NextResponse } from "next/server"
+import { revalidatePath } from "next/cache"
 
 
 export async function POST(req: NextRequest, {params}: RouteContext <"/api/tickets/[id]/comments">) {
@@ -15,6 +16,7 @@ export async function POST(req: NextRequest, {params}: RouteContext <"/api/ticke
 
     try {
         const newComment = await db.insert(comments).values({ content: data.comment, ticketId: newCommentId } )
+        revalidatePath("/tickets/[id]")
         return NextResponse.json({msg: "Success", error: false})
     }
     catch (error) {
