@@ -3,6 +3,8 @@ import { users, categories, tickets } from "../../../db/schema"
 import { asc } from 'drizzle-orm'
 import TicketsRendering from './tickets.rendering'
 
+export const dynamic = "force-dynamic";
+
 
 
 export default async function Tickets() {
